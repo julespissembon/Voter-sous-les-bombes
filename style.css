@@ -1,0 +1,385 @@
+/*
+  VOIX    enquête sobre, rigoureuse, de nuit.
+  IDÉE    une seule carte du monde, la nuit, parcourue par une caméra sans coupe.
+  IMAGE   terres sombres, un seul rouge qui suit la phrase lue.
+  COULEUR noir, blanc cassé, rouge signal ; aparté clair pour Shanghai.
+  TYPO    Source Serif 4 (récit), IBM Plex Sans (données), Plex Mono (dates).
+*/
+:root {
+  --fond: #0B0B0C;
+  --terres: #18181B;
+  --frontieres: #34343A;
+  --texte: #ECE9E4;
+  --texte2: #A8A5A0;
+  --texte3: #8C8984;
+  --rouge: #FF3B2F;
+  --gris: #68686F;
+  --p1: #A8372D;
+  --p2: #E3402F;
+  --p3: #FF8070;
+  --clair-fond: #F2F0EB;
+  --clair-terres: #DEDAD2;
+  --clair-encre: #111112;
+  --clair-rouge: #C8231A;
+  --page: var(--fond);       /* interpolé par app.js pendant l'aparté Shanghai */
+  --halo: var(--fond);
+
+  --vw: 100vw;               /* largeur utile, mise à jour par recit.js */
+  --marge: calc(var(--vw) * 0.06);
+  --gout: 24px;
+  --col: calc((var(--vw) - 2 * var(--marge) - 11 * var(--gout)) / 12);
+  --w-col: min(630px, calc(5 * var(--col) + 4 * var(--gout)));
+  --zv-left: calc(var(--marge) + 5 * (var(--col) + var(--gout)));
+  --zv-w: calc(7 * var(--col) + 6 * var(--gout));
+  --pl-left: calc(var(--marge) + var(--col) + var(--gout));
+  --pl-w: calc(10 * var(--col) + 9 * var(--gout));
+
+  --serif: 'Source Serif 4', 'Source Serif Pro', Georgia, serif;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --cond: 'IBM Plex Sans Condensed', 'IBM Plex Sans', 'Arial Narrow', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--page); }
+body {
+  margin: 0; background: var(--page); color: var(--texte);
+  font-family: var(--serif); font-size: 23.5px; line-height: 1.56;
+  overflow-x: clip; -webkit-font-smoothing: antialiased; font-kerning: normal;
+}
+::selection { background: var(--rouge); color: #fff; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.insec { white-space: nowrap; }
+em.cite { font-style: italic; }
+.lien { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: currentColor; }
+.lien:hover { text-decoration-thickness: 2px; }
+.lien:focus-visible { outline: 2px solid var(--rouge); outline-offset: 2px; }
+
+/* ---------- Ouverture : fond noir, titre surligné, mosaïque de drapeaux ---------- */
+:root { --encre: #16130F; --condense: 'Archivo', 'Archivo Narrow', 'Arial Narrow', sans-serif; }
+.ouverture { position: relative; }
+.anim .ouverture { height: 260vh; }
+.ouverture-collant {
+  position: relative; min-height: 100vh; overflow: hidden; background: var(--fond); color: var(--texte);
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gout);
+  align-items: center; padding: 120px var(--marge) 72px;
+}
+.anim .ouverture-collant { position: sticky; top: 0; height: 100vh; }
+.ouverture-textes { grid-column: 1 / span 6; position: relative; z-index: 2; will-change: transform, opacity; }
+/* La première ligne du titre, sans retour à la ligne, peut déborder de la colonne vers la droite. */
+.titre {
+  margin: 0 0 30px; font-family: var(--condense); font-weight: 850; font-stretch: 64%;
+  font-size: clamp(38px, min(4vw, 6.6vh), 68px); line-height: 1.04; letter-spacing: -0.01em; color: var(--texte); text-wrap: pretty;
+}
+/* Surligneur : un aplat rouge net derrière chaque ligne, posé d'un trait de gauche à droite */
+.surligne {
+  color: #fff; background-color: transparent;
+  background-image: linear-gradient(var(--rouge), var(--rouge)); background-repeat: no-repeat;
+  background-size: 100% 100%; background-position: 0 0;
+  padding: 0 0.1em; margin: 0 -0.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.titre > .surligne { padding-right: 0; }
+.insec .surligne { padding-left: 0; margin-left: 0; }
+.titre-ligne1 { display: block; white-space: nowrap; font-size: min(7.4vw, 12vh); line-height: 1.02; margin-bottom: 0.12em; }
+.anim .surligne { animation: surligner 0.9s 0.35s cubic-bezier(0.6, 0, 0.3, 1) backwards; }
+.anim .insec .surligne { animation-delay: 0.85s; animation-duration: 0.45s; }
+@keyframes surligner { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+.auteurs { margin: 18px 0 0; font: 500 15px/1.4 var(--sans); color: var(--texte2); }
+.chapo { font-family: var(--serif); font-size: clamp(18px, min(1.5vw, 2.5vh), 23px); line-height: 1.5; margin: 0; white-space: pre-wrap; max-width: 34em; color: var(--texte); }
+.drapeaux { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.drapeaux .pile { display: block; position: absolute; left: 0; top: 0; overflow: visible; }
+.pile .detoure { fill: var(--fond); }
+.etiquette-drapeau rect { fill: var(--fond); }
+.etiquette-drapeau text { font: 600 17px/1 var(--cond); letter-spacing: 0.14em; text-transform: uppercase; fill: var(--texte); }
+.tranche { animation: vague 8s ease-in-out infinite; }
+.grain { opacity: 0.18; mix-blend-mode: soft-light; pointer-events: none; }
+@keyframes vague { 0%, 100% { transform: translateY(-2.6px); } 50% { transform: translateY(2.6px); } }
+.drapeaux.a-larret .tranche { animation-play-state: paused; }
+.faites-defiler {
+  position: absolute; left: var(--marge); bottom: 22px; margin: 0; z-index: 2;
+  display: flex; align-items: center; gap: 12px;
+  font: 400 14px/1 var(--sans); color: var(--texte2);
+}
+
+/* ---------- Étapes ---------- */
+.etape { position: relative; padding-bottom: 2.5em; }
+.anim .etape { padding-bottom: var(--apres, 45vh); }
+.anim .etape--transition { height: var(--h); padding: 0; }
+.bloc {
+  position: relative; margin-left: var(--marge); width: var(--w-col);
+  padding: 32px; background: rgba(11, 11, 12, 0.92);
+}
+.bloc p { margin: 0 0 0.9em; white-space: pre-wrap; }
+.bloc p:last-child { margin-bottom: 0; }
+.morceau-etape + .morceau-etape { margin-top: 0.9em; }
+/* Intertitres : en très grand, caractères condensés, directement sur la carte */
+.etape--inter { margin-top: 120px; }
+.bloc-inter { position: relative; margin-left: var(--marge); width: min(calc(7 * var(--col) + 6 * var(--gout)), 860px); }
+.inter {
+  font-family: var(--condense); font-weight: 850; font-stretch: 64%; font-size: clamp(56px, min(7vw, 11vh), 112px);
+  line-height: 0.9; letter-spacing: -0.012em; margin: 0; color: var(--texte); text-wrap: balance;
+}
+.inter em.cite { font-style: italic; }
+.bloc--encadre .inter { font-size: clamp(36px, 3.4vw, 50px); line-height: 0.95; margin-bottom: 0.5em; }
+/* Titre de la frise : en très grand, comme un intertitre, avec son sous-titre */
+.etape--titre-frise { margin-top: 140px; }
+.bloc-inter--frise .frise-sous-titre { font: 400 20px/1.45 var(--sans); color: var(--texte2); margin: 22px 0 0; max-width: 30em; white-space: pre-wrap; }
+
+/* Aparté de Shanghai : un encadré, à l'encre, sur le fond clair */
+.bloc--encadre { border: 1px solid var(--frontieres); }
+.anim .bloc--encadre { background: none; border-color: var(--clair-encre); color: var(--clair-encre); }
+.anim .bloc--encadre .inter { color: var(--clair-encre); }
+
+/* Emplacements réservés */
+.reserve { border: 1px dashed var(--gris); }
+.reserve-interne { padding: 18px 20px; }
+.reserve-mention { font: 500 14px/1.4 var(--sans); color: var(--texte2); margin: 0 0 6px !important; }
+.reserve-desc { font: 400 14px/1.5 var(--sans); color: var(--texte3); margin: 0 !important; }
+.attente {
+  display: inline-block; border: 1px dashed var(--gris); padding: 0 8px; margin: 2px 0;
+  font: 400 14px/1.6 var(--sans); font-style: normal; color: var(--texte3); white-space: normal;
+}
+.attente-mention { font: 500 14px/1.4 var(--sans); font-style: normal; color: var(--texte2); }
+
+/* Grand format pleine largeur ([s4-1]) */
+.bloc-grand { margin-left: var(--pl-left); width: min(var(--pl-w), 1000px); padding: 40px 0; }
+.bloc-grand-texte { font-style: italic; font-size: 36px; line-height: 1.32; }
+.bloc-grand-texte p { margin: 0; white-space: pre-wrap; }
+.anim .etape--grand { height: var(--h); padding: 0; margin-bottom: 25vh; }
+.anim .etape--grand .collant { position: sticky; top: 0; height: 100vh; }
+.anim .etape--grand .collant { display: flex; align-items: center; }
+.anim .etape--grand .bloc-grand { padding: 0; }
+
+/* Frise */
+.bloc--frise { padding: 24px 32px; }
+.evenement + .evenement { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--frontieres); }
+.bloc .ev-date { font: 500 14px/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--texte2); margin: 0 0 12px; }
+.bloc .ev-type { font: 500 13px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--texte2); margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+.ev-forme { flex: none; }
+.bloc .ev-titre { font: 400 25px/1.32 var(--serif); margin: 0; }
+.bloc .ev-lieu { font: 500 13px/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; color: var(--texte3); margin: 18px 0 0; }
+
+/* ---------- Pied de page ---------- */
+#pied { position: relative; z-index: 1; padding: 24vh 0 64px; }
+.pied-bloc { width: min(680px, calc(100% - 2 * var(--marge))); margin: 0 auto 40px; font: 400 17px/1.6 var(--sans); color: var(--texte2); }
+.pied-bloc p { margin: 0 0 0.8em; white-space: pre-wrap; }
+.mention-prototype { text-align: center; font: 400 13px/1.4 var(--sans); color: var(--texte3); margin: 64px 0 0; }
+
+/* ---------- Calques fixes ---------- */
+#scene { display: none; }
+.anim #scene { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+#recit { position: relative; z-index: 1; }
+#monde { position: absolute; inset: 0; will-change: transform, opacity; opacity: 0; }
+#carte-canvas, #carte-svg, #abri { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo-parking { position: absolute; inset: 0; margin: 0; background: #0B0B0C; }
+.photo-parking img { width: 100%; height: 100%; object-fit: cover; object-position: 64% 55%; filter: saturate(0.85) brightness(0.84); display: block; }
+.photo-parking .cartouche { opacity: 1; }
+.photo-parking .reserve-interne { padding: 10px 14px; }
+#voile { position: absolute; inset: 0; background: #000; opacity: 0; }
+#abri { opacity: 0; will-change: transform; }
+#visuel { position: absolute; inset: 0; }
+
+/* Carte : cercles, lieux, étiquettes */
+#carte-svg text { font: 500 14px/1 var(--cond); paint-order: stroke; stroke: var(--halo); stroke-width: 3px; stroke-linejoin: round; }
+.poste { stroke-width: 1; fill-opacity: 0.45; }
+.anneau { fill: none; stroke-width: 1; }
+.anneau-blanc { fill: none; stroke: #fff; stroke-width: 2; }
+.kyiv-nom { font: 600 16px/1 var(--sans) !important; fill: #fff; }
+.kyiv-bilan { font: 400 14px/1 var(--sans) !important; fill: var(--p3); }
+.lieu .point { fill: var(--gris); stroke: none; transition: fill 400ms ease, stroke 400ms ease; }
+.lieu text { fill: var(--texte2); transition: fill 400ms ease; }
+.lieu[data-etat="rouge"] .point { fill: var(--rouge); transition-duration: 250ms; }
+.lieu[data-etat="rouge"] text { fill: var(--texte); transition-duration: 250ms; }
+.lieu[data-etat="etiquette"] text { fill: var(--texte); }
+.lieu[data-etat="vide"] .point { fill: none; stroke: var(--gris); stroke-width: 1.5; }
+.lieu[data-etat="discret"] .point { fill: none; stroke: var(--gris); stroke-width: 1; }
+.lieu[data-etat="shanghai"] .point { fill: var(--clair-rouge); stroke: none; }
+.lieu[data-etat="shanghai"] text { fill: var(--clair-encre); }
+.lieu[data-etat="pointRouge"] .point { fill: var(--rouge); transition-duration: 250ms; }
+.lieu[data-etat="pointRouge"] .radar-onde { stroke: var(--rouge); }
+/* Nom de pays sur la carte claire de l'aparté (Chine) */
+.pays-chine .pays-etiquette { fill: #6E6A63; stroke: var(--clair-fond); }
+.lieu[data-etat="shanghai"] .sous { font: 400 13px/1 var(--sans); }
+.region text { font: 500 13px/1 var(--cond); letter-spacing: 0.18em; text-transform: uppercase; fill: var(--gris); transition: fill 400ms ease; }
+.region[data-etat="rouge"] text { fill: var(--rouge); transition-duration: 250ms; }
+.pays-etiquette { letter-spacing: 0.16em; text-transform: uppercase; fill: var(--texte2); }
+.pays-etiquette.mer { font: italic 400 15px/1 var(--serif) !important; letter-spacing: 0.04em; text-transform: none; }
+.onde { fill: none; stroke: var(--rouge); stroke-width: 1.5; }
+.ambassade rect { fill: #fff; }
+.ambassade text { fill: var(--texte) !important; }
+/* Urne : boîte carrée, fente, enveloppe penchée vers la fente */
+.urne .caisse { fill: #0B0B0C; stroke: #fff; stroke-width: 1.4; transition: fill 400ms ease, stroke 400ms ease; }
+.urne .fente { fill: #0B0B0C; }
+.urne .enveloppe rect { fill: #0B0B0C; stroke: #fff; stroke-width: 1.2; transition: stroke 400ms ease; }
+.urne .enveloppe path { fill: none; stroke: #fff; stroke-width: 1; stroke-linejoin: round; transition: stroke 400ms ease; }
+.urne .croix { stroke: var(--gris); stroke-width: 1.6; opacity: 0; }
+.urne[data-etat="rouge"] .caisse { fill: var(--rouge); stroke: var(--rouge); transition-duration: 250ms; }
+.urne[data-etat="rouge"] .enveloppe rect { fill: #fff; stroke: #fff; }
+.urne[data-etat="rouge"] .enveloppe path { stroke: var(--rouge); }
+.urne[data-etat="barree"] .caisse, .urne[data-etat="barree"] .enveloppe rect, .urne[data-etat="barree"] .enveloppe path { stroke: var(--gris); }
+.urne[data-etat="barree"] .croix { opacity: 1; }
+.ligne-kv { fill: none; stroke: var(--gris); stroke-width: 1.5; transition: stroke 400ms ease; }
+.ligne-kv[data-etat="rouge"] { stroke: var(--rouge); transition-duration: 250ms; }
+
+/* Zone visuelle : compteur, date, cartouches, graphiques, portraits */
+.compteur { position: absolute; right: var(--marge); top: 8vh; text-align: right; opacity: 0; will-change: opacity, transform; }
+.compteur-valeur { font: 600 72px/1 var(--sans); font-variant-numeric: tabular-nums; margin: 0; color: var(--texte); }
+.compteur-legende { font: 400 17px/1.4 var(--sans); color: var(--texte2); margin: 8px 0 0; }
+.date-frise { position: absolute; right: var(--marge); top: 7vh; margin: 0; font: 850 clamp(48px, min(5.6vw, 9vh), 88px)/0.95 var(--condense); font-stretch: 64%; letter-spacing: 0; color: var(--texte); opacity: 0; will-change: opacity, transform; font-variant-numeric: tabular-nums; }
+/* Invasion et bombardements */
+.invasion-fleche { fill: var(--gris); fill-opacity: 0.8; stroke: #0B0B0C; stroke-width: 1; stroke-linejoin: round; paint-order: stroke; transition: fill 400ms ease; }
+.invasion[data-etat="rouge"] .invasion-fleche { fill: var(--rouge); fill-opacity: 0.95; transition-duration: 250ms; }
+/* Bombardements : un rond hérissé de pics qui pulse */
+.eclat-anim { transform-box: fill-box; transform-origin: center; animation: eclat 1.6s ease-in-out infinite; }
+.eclat-pics { fill: #F4B13E; }
+.eclat-coeur { fill: #FFE3A0; }
+@keyframes eclat { 0%, 100% { transform: scale(0.78) rotate(0deg); opacity: 0.75; } 45% { transform: scale(1.12) rotate(8deg); opacity: 1; } }
+.cartouche {
+  position: absolute; right: var(--marge); bottom: 28px; width: min(440px, calc(4 * var(--col) + 3 * var(--gout)));
+  padding: 20px 24px; background: rgba(11, 11, 12, 0.92); opacity: 0; will-change: opacity, transform;
+}
+.cartouche p { white-space: pre-wrap; }
+.cartouche-titre { font: 600 22px/1.28 var(--sans); margin: 0 0 6px; color: var(--texte); }
+.cartouche-sous-titre { font: 400 16.5px/1.45 var(--sans); color: var(--texte2); margin: 0; }
+.cartouche-legende:not(:empty) { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.cartouche-source { font: 400 14px/1.45 var(--sans); color: var(--texte3); margin: 14px 0 0; }
+/* Cartouches en largeur (carte 2, graphique de Kyiv) : moins hauts, ils mordent moins sur le visuel */
+.cartouche--large { width: var(--zv-w); display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 30px; align-items: start; }
+.cartouche--large .cartouche-titre { grid-column: 1 / -1; }
+.cartouche--large .cartouche-sous-titre { grid-column: 1; grid-row: 2; margin-top: 12px; }
+.cartouche--large .cartouche-legende { display: contents; }
+.cartouche--large .cartouche-legende > svg { grid-row: 2; margin-top: 12px; }
+.cartouche--large .cartouche-legende > svg:nth-child(1) { grid-column: 2; }
+.cartouche--large .cartouche-legende > svg:nth-child(2) { grid-column: 3; }
+.cartouche--large .cartouche-source { grid-column: 1 / -1; }
+.cartouche--large:is([data-cle="graph-kyiv"], [data-cle="graph-liban"]) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cartouche--large:is([data-cle="graph-kyiv"], [data-cle="graph-liban"]) .cartouche-titre { grid-column: 1; }
+.cartouche--large:is([data-cle="graph-kyiv"], [data-cle="graph-liban"]) .cartouche-sous-titre { grid-row: auto; margin-top: 0; }
+.cartouche--large:is([data-cle="graph-kyiv"], [data-cle="graph-liban"]) .cartouche-source { grid-column: 2; grid-row: 1 / span 3; margin-top: 4px; }
+/* Légende de la photo du parking : le crédit passe à la ligne */
+.photo-parking .photo-legende { width: min(640px, var(--zv-w)); }
+.photo-legende .credit { display: block; margin-top: 4px; font-size: 13px; color: var(--texte3); }
+.legende { font: 400 14px/1.3 var(--sans); fill: var(--texte2); }
+.graphique { position: absolute; left: var(--zv-left); width: var(--zv-w); top: 9vh; height: 54vh; opacity: 0; will-change: opacity, transform; }
+.graphique svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.graph-annee { font: 600 20px/1 var(--sans); fill: var(--texte); font-variant-numeric: tabular-nums; }
+.graph-taux { font: 400 15px/1 var(--sans); fill: var(--texte2); }
+.graph-axe { font: 400 14px/1 var(--sans); fill: var(--texte2); font-variant-numeric: tabular-nums; }
+.graph-etiq { font: 400 14px/1 var(--sans); fill: var(--texte2); }
+.graph-etiq .val { font-variant-numeric: tabular-nums; }
+.graph-etiq.gauche { fill: var(--texte); }
+.graph-etiq.gauche .val { font-weight: 600; fill: var(--rouge); }
+.graph-annot { font: 400 14.5px/1.35 var(--sans); fill: var(--texte); }
+.graph-val { font: 600 12px/1 var(--cond); fill: var(--texte); font-variant-numeric: tabular-nums; }
+.graph-legende { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font: 400 14.5px/1.3 var(--sans); color: var(--texte2); }
+.graph-legende li { display: flex; align-items: center; gap: 7px; }
+.graph-legende i { width: 11px; height: 11px; display: inline-block; flex: none; }
+.graph-num { font: 600 11px/1 var(--sans); fill: var(--fond); }
+.graph-note { font: 400 13px/1.35 var(--sans); fill: var(--texte); }
+.attente-visuel {
+  position: absolute; border: 1px dashed var(--gris); background: rgba(11, 11, 12, 0.92);
+  display: flex; flex-direction: column; justify-content: center; padding: 24px 28px; opacity: 0;
+}
+.attente-visuel p { margin: 0; font: 400 14px/1.5 var(--sans); color: var(--texte3); }
+.attente-visuel p:first-child { font-weight: 500; color: var(--texte2); margin-bottom: 6px; }
+
+/* Portraits des candidats, autour de [s4-10] et [s4-11] : têtes détourées à bord blanc, en patchwork,
+   de la gauche à l'extrême droite, qui se chevauchent légèrement */
+.portraits {
+  position: absolute; left: var(--zv-left); width: var(--zv-w); top: 50%; height: min(64vh, 580px); transform: translateY(-50%);
+  margin: 0; padding: 0; list-style: none;
+}
+.tete-col { position: absolute; display: flex; flex-direction: column; align-items: center; opacity: 0; will-change: opacity, transform; }
+.tete-col-1 { left: 0; top: 5%; height: 44%; }
+.tete-col-2 { left: 20%; top: 45%; height: 41%; }
+.tete-col-3 { left: 36%; top: 0; height: 43%; }
+.tete-col-4 { left: 53%; top: 47%; height: 41%; }
+.tete-col-5 { left: 65%; top: 6%; height: 46%; }
+.tete-col-1 .tete { transform: rotate(-3deg); }
+.tete-col-2 .tete { transform: rotate(2.5deg); }
+.tete-col-3 .tete { transform: rotate(-1.5deg); }
+.tete-col-4 .tete { transform: rotate(3deg); }
+.tete-col-5 .tete { transform: rotate(-2deg); }
+.tete { height: 100%; }
+.tete img { height: 100%; width: auto; display: block; }
+.tete.reserve { width: 112px; height: 112px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; border: 1px dashed var(--gris); }
+.tete.reserve .reserve-mention { font-size: 12px; line-height: 1.3; margin: 0 !important; color: var(--texte3); }
+.portraits .nom {
+  margin: -16px 0 0; padding: 6px 10px 5px; background: #fff; color: #0B0B0C; position: relative; white-space: nowrap;
+  font: 600 14px/1 var(--cond); letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+/* Radar, villes de la carte 1, drapeaux plantés, illustrations de Shanghai */
+.radar-onde { fill: none; stroke: var(--texte2); stroke-width: 2; vector-effect: non-scaling-stroke; transform-box: fill-box; transform-origin: center; opacity: 0;
+  animation: radar 2.4s cubic-bezier(0.2, 0.6, 0.35, 1) infinite; }
+.radar-onde.b { animation-delay: 1.2s; }
+.lieu[data-etat="rouge"] .radar-onde { stroke: var(--rouge); }
+@keyframes radar { 0% { transform: scale(0.12); opacity: 0.95; } 75% { opacity: 0.12; } 100% { transform: scale(1); opacity: 0; } }
+.ville { font: 500 12.5px/1 var(--cond); fill: #D9D5CE; paint-order: stroke; stroke: #0B0B0C; stroke-width: 3.5px; stroke-linejoin: round; }
+.drapeau-carte .hampe { stroke: var(--texte); stroke-width: 1.5; }
+.drapeau-carte .pied { fill: var(--texte); }
+.drapeau-carte .drapeau-etiq { font: 500 12.5px/1 var(--cond); fill: var(--texte); paint-order: stroke; stroke: #0B0B0C; stroke-width: 3.5px; stroke-linejoin: round; }
+.lieu[data-etat="shanghai"] .radar-onde { stroke: var(--rouge); }
+/* Shanghai : le trait du confinement */
+.point-poste { fill: var(--rouge); }
+.chrono-shanghai { position: absolute; left: calc(var(--zv-left) + 2vw); right: var(--marge); bottom: 8vh; height: 150px; opacity: 0; color: var(--clair-encre, #16130F); pointer-events: none; }
+.chrono-trait { position: absolute; left: 7px; right: 7px; top: 7px; height: 3px; background: rgba(22, 19, 15, 0.16); }
+.chrono-plein { position: absolute; inset: 0; background: var(--clair-encre, #16130F); transform-origin: left center; transform: scaleX(0); }
+.chrono-date { position: absolute; top: 0; width: min(280px, 44%); opacity: 0; }
+.chrono-date--debut { left: 0; }
+.chrono-date--fin { right: 0; text-align: right; }
+.chrono-point { position: absolute; top: 0; width: 17px; height: 17px; border-radius: 50%; background: var(--clair-encre, #16130F); }
+.chrono-date--debut .chrono-point { left: 0; }
+.chrono-date--fin .chrono-point { right: 0; }
+.chrono-jour { margin: 30px 0 6px; font: 850 30px/1 var(--condense); font-stretch: 64%; }
+.chrono-texte { margin: 0; font: 400 15px/1.4 var(--sans); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  :root { --marge: 16px; --gout: 12px; }
+  body { font-size: 19.5px; }
+  .ouverture-collant { display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; padding: 16px 16px 56px; }
+  .ouverture-textes { margin-top: 34vh; }
+  .titre { font-size: 29px; margin-bottom: 16px; }
+  .titre-ligne1 { font-size: 11.6vw; }
+  .chapo { font-size: 16px; line-height: 1.45; }
+  .inter { font-size: 46px; }
+  .etape--inter { margin-top: 60px; }
+  .portraits .nom { font-size: 9.5px; padding: 3px 5px; letter-spacing: 0.04em; margin-top: -8px; }
+  .chrono-shanghai { left: 16px; right: 16px; bottom: 2vh; height: 130px; }
+  .chrono-jour { font-size: 22px; margin-top: 26px; }
+  .chrono-texte { font-size: 13px; }
+  .bloc { width: auto; margin: 0 12px; padding: 20px; background: #0B0B0C; }
+  .anim .bloc--encadre { background: rgba(240, 238, 234, 0.95); }
+  .bloc-grand { margin: 0 16px; width: auto; }
+  .portraits { left: 8px; width: calc(100% - 16px); top: 3vh; height: 30vh; transform: none; }
+  .photo-parking img { object-position: 90% 60%; }
+  .photo-parking .photo-legende { width: auto; }
+  .bloc-inter { margin: 0 16px; width: auto; }
+  .ville { font-size: 11px; }
+  .graph-legende { font-size: 12px; gap: 4px 12px; }
+  .bloc-grand-texte { font-size: 26px; }
+  .bloc .ev-titre { font-size: 21px; }
+  .cartouche { left: 12px; right: 12px; width: auto; top: 10px; bottom: auto; padding: 12px 14px; }
+  .cartouche--large { display: block; }
+  .cartouche--large .cartouche-legende { display: flex; flex-wrap: wrap; margin-top: 10px; }
+  .cartouche--large .cartouche-legende > svg { margin-top: 0; }
+  .cartouche--large .cartouche-sous-titre { margin-top: 0; }
+  .cartouche-titre { font-size: 16px; }
+  .cartouche-sous-titre { font-size: 14px; }
+  .cartouche-source { font-size: 11.5px; margin-top: 8px; }
+  .compteur { top: 31vh; right: 16px; }
+  .compteur-valeur { font-size: 32px; }
+  .compteur-legende { font-size: 13px; margin-top: 4px; }
+  .date-frise { top: 14px; right: 16px; font-size: 40px; }
+  .bloc-inter--frise .frise-sous-titre { font-size: 17px; }
+  .graph-etiq { font-size: 12px; }
+  .graph-annot { font-size: 11.5px; }
+  .graph-note { font-size: 12px; }
+  .graphique { left: 12px; width: calc(100% - 24px); top: 24vh; height: 64vh; }
+}
+
+/* ---------- Réduction des animations ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tranche { animation: none !important; }
+}

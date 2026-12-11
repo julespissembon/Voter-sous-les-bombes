@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voter sous les bombes</title>
+<meta name="claude:search" content="Prototype de récit journalistique au défilement (scrollytelling) sur le vote des Français inscrits sur les listes consulaires qui vivent dans un pays en guerre. Un collage sur papier (titre, pile de drapeaux) ouvre le récit, puis une carte du monde de nuit, en plein écran, se déplace au fil de la lecture : Ukraine, bureau de vote dans le parking de l'ambassade à Kyiv, Liban, aparté sur Shanghai. Cercles proportionnels, frise-carte, grilles de pictogrammes, portraits et graphique en barres, dans l'esprit d'un grand format de presse.">
+<script>document.documentElement.classList.add('anim');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,500..900;1,62..125,500..900&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="recit"></main>
+
+<footer id="pied"></footer>
+
+<!-- Calques fixes : carte, voile, schéma de l'abri, graphiques -->
+<div id="scene">
+  <div id="monde">
+    <canvas id="carte-canvas"></canvas>
+    <svg id="carte-svg" aria-hidden="true"></svg>
+  </div>
+  <div id="voile"></div>
+  <div id="abri"></div>
+  <div id="visuel"></div>
+</div>
+
+<!-- Contenus : texte (contenu.js), données (donnees.js), séquencier (scenes.js) -->
+<script src="contenu.js"></script>
+<script src="donnees.js"></script>
+<script src="scenes.js"></script>
+<script src="recit.js"></script>
+
+<!-- Bibliothèques -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- Fond de carte : world-atlas (Natural Earth) -->
+<script src="carte/monde-110m.js"></script>
+<script src="carte/monde-50m.js"></script>
+
+<script src="app.js"></script>
+</body>
+</html>
