@@ -28,7 +28,7 @@ Le 24 février 2022, à l’aube, les premiers missiles russes s’abattent sur 
 [s1-2]
 Depuis, les combats n’ont jamais cessé. Les 2 et 3 décembre 2026 encore, des frappes sur Kyiv faisaient plus de dix morts.
 [s1-3]
-À quelque 2000 kilomètres de là, le Liban reste instable, quelques mois après une nouvelle escalade militaire entre Israël et le Hezbollah.
+À quelques 2000 kilomètres de là, le Liban reste instable, quelques mois après une nouvelle escalade militaire entre Israël et le Hezbollah.
 [s1-4]
 À Kyiv comme à Beyrouth, bombardements, coupures de courant et descentes aux abris rythment le quotidien des civils. Parmi eux, des Français, expatriés ou binationaux, subissent aussi les conséquences de la guerre, jusque dans l’urne.
 [s2-1]
@@ -86,7 +86,7 @@ Chronologie du début de la guerre en Ukraine, en parallèle du scrutin à l'él
 [frise-03]
 2022-02-12 · Décision française · Le Quai d'Orsay déconseille de se rendre en Ukraine
 [frise-04]
-2022-02-19 · Décision française · Les Français sont invité à quitter le pays
+2022-02-19 · Décision française · Les Français sont invités à quitter le pays
 [frise-05]
 2022-02-24 · Décision française · Appel à quitter l'Ukraine sans délai
 2022-02-24 · Guerre · Invasion russe, Kyiv est bombardée
@@ -100,7 +100,7 @@ Chronologie du début de la guerre en Ukraine, en parallèle du scrutin à l'él
 [frise-09]
 2022-03-23 · Organisation vote · L'arrêté fixant les bureaux de vote annonce l'ouverture d'un bureau "Varsovie-Kyiv"
 [frise-10]
-2022-04-02 · Guerre · Retrait des toupes russes de Kyiv, découverte du massacre de Boutcha
+2022-04-02 · Guerre · Retrait des troupes russes de Kyiv, découverte du massacre de Boutcha
 [frise-11]
 2022-04-08 · Guerre · Une frappe sur la gare de Kramatorsk fait 50 morts
 [frise-12]
@@ -154,7 +154,7 @@ Caline Maaraoui, candidate indépendante franco-libanaise
 [graph-liban-annotation-2024]
 Seulement 13 voix d'écart entre la gauche (1 402) et la droite (1 415)
 [s5-9]
-“Ce pic atypique est probablement dû à la position de [Jean-Luc] Mélenchon sur Gaza”, estime Camille Ammoun. Chloé Haddad aussi pense que “le contexte régional et la guerre à Gaza ont clairement joué un rôle pour une partie de l’électorat franco-libanais”. À l’époque, le [quotidien libanais L’Orient le Jour](https://www.lorientlejour.com/article/1416243/ces-libanais-de-droite-prets-a-voter-pour-la-france-insoumise-en-soutien-a-la-palestine.html), racontait ces Libanais qui ont fait le choix de LFI malgré leurs habitudes de voter à droite, en raison des prises de positions du parti sur Gaza.
+“Ce pic atypique est probablement dû à la position de [Jean-Luc] Mélenchon sur Gaza”, estime Camille Ammoun. Chloé Haddad aussi pense que “le contexte régional et la guerre à Gaza ont clairement joué un rôle pour une partie de l’électorat franco-libanais”. À l’époque, le [quotidien libanais L’Orient le Jour](https://www.lorientlejour.com/article/1416243/ces-libanais-de-droite-prets-a-voter-pour-la-france-insoumise-en-soutien-a-la-palestine.html), racontait ces Libanais qui ont fait le choix de LFI malgré leurs habitudes de voter à droite, en raison des prises de position du parti sur Gaza.
 [inter-shanghai]
 À Shanghaï, les électeurs privés du vote
 [s6-1]
